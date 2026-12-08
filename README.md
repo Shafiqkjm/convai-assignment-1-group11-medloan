@@ -1,4 +1,4 @@
-# MedLoan AI — Group 11 (Phase I)
+# MedLoan AI — Group 11 
 
 BITS Pilani WILP · AIMLCZG521 Conversational AI · Assignment 1  
 Project 11: **Medical equipment loan assistant**. It checks a mock equipment inventory by item and loan period, offers available same-category alternatives, and simulates a reservation after the user confirms.
@@ -8,10 +8,10 @@ All data is synthetic. No patient data, payments or real bookings are involved.
 ## Members
 | Member | Reg. No. | Module |
 |---|---|---|
-| 1 | _to be filled_ | Model inference and NLU |
-| 2 | _to be filled_ | Inventory and reservation logic |
-| 3 | _to be filled_ | Tool calling and dialogue memory |
-| 4 | _to be filled_ | UI and evaluation |
+| Shefeeque Mohammed | 2024ac05132 | _to be assigned_ |
+| Ansiya Ayub | 2024ac05253 | _to be assigned_ |
+| Vaibhav Adetwar | _to be filled_ | _to be assigned_ |
+| Balaji | 2025aa05629 | _to be assigned_ |
 
 ## Files
 | File | Purpose |
@@ -33,8 +33,6 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-Or open `MedLoan_Group11_Final.ipynb` (Prayogshala / Colab / Jupyter) and run the cells in order.
-
 Try: `Electric wheelchair from <today+3 days> for 7 days`. The UI shows the exact example date.
 
 ## Demo scenarios
@@ -48,10 +46,5 @@ The reference date is the day the code runs. D = reference date + 3 days. A seed
 | S4 | Standard wheelchair from D for 7 days, then `change to 10 days` | Return date moves to D+10 |
 | S5 | Lightweight wheelchair from D for 7 days, then `confirm` | One simulated reservation |
 
-Edge cases: negative duration, unknown equipment and `confirm` with nothing pending are rejected without any reservation being written.
 
-## Limitations
-Single-unit reservations, in-memory state (no persistence or concurrency control), regex-based date parsing (today, tomorrow, ISO dates, "until/through weekday"), and a small model that can emit bad JSON. The controller validates every model output and fails closed.
 
-## AI assistance
-Parts of this project were developed with AI assistance (see the report for details).
