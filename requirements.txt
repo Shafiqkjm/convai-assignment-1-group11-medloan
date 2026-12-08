@@ -1,0 +1,9 @@
+# Python 3.10+ (tested with 3.11). Versions pinned for reproducibility.
+# torch is a lower bound: keep the CUDA build Prayogshala/Colab already provides.
+torch>=2.4
+transformers==4.57.6
+accelerate==1.16.0
+pydantic==2.14.4
+streamlit==1.68.0
+pandas==3.1.2
+ipywidgets==8.1.9
