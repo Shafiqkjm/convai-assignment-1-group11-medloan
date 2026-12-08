@@ -1,6 +1,6 @@
 import streamlit as st
 import threading
-from datetime import date, timedelta
+from datetime import timedelta
 
 st.set_page_config(page_title="MedLoan AI", page_icon="🏥", layout="wide")
 

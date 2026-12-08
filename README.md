@@ -1,0 +1,57 @@
+# MedLoan AI — Group 11 (Phase I)
+
+BITS Pilani WILP · AIMLCZG521 Conversational AI · Assignment 1  
+Project 11: **Medical equipment loan assistant**. It checks a mock equipment inventory by item and loan period, offers available same-category alternatives, and simulates a reservation after the user confirms.
+
+All data is synthetic. No patient data, payments or real bookings are involved.
+
+## Members
+| Member | Reg. No. | Module |
+|---|---|---|
+| 1 | _to be filled_ | Model inference and NLU |
+| 2 | _to be filled_ | Inventory and reservation logic |
+| 3 | _to be filled_ | Tool calling and dialogue memory |
+| 4 | _to be filled_ | UI and evaluation |
+
+## Files
+| File | Purpose |
+|---|---|
+| `medloan_core.py` | Inventory and reservation backend, NLU extraction, ReAct tool calling, dialogue controller (`MedLoan`), model loading |
+| `app.py` | Streamlit chat UI with working-memory and tool-trace panels |
+| `MedLoan_Group11_Final.ipynb` | Problem definition, architecture notes, notebook chat UI, scenario tests |
+| `requirements.txt` | Pinned dependencies |
+
+## Setup
+Requires Python 3.10+ (tested with 3.11). A GPU uses `Qwen/Qwen3-4B-Instruct-2507` (fp16); CPU falls back to `Qwen/Qwen2.5-1.5B-Instruct` (fp32). Greedy decoding, batch size 1, no quantization. The model is downloaded on first run.
+
+```bash
+pip install -r requirements.txt
+```
+
+## Run
+```bash
+streamlit run app.py
+```
+
+Or open `MedLoan_Group11_Final.ipynb` (Prayogshala / Colab / Jupyter) and run the cells in order.
+
+Try: `Electric wheelchair from <today+3 days> for 7 days`. The UI shows the exact example date.
+
+## Demo scenarios
+The reference date is the day the code runs. D = reference date + 3 days. A seeded booking holds the electric wheelchair from D to D+7.
+
+| # | Input | Expected |
+|---|---|---|
+| S1 | Foldable walker from D for 5 days | 2 available |
+| S2 | `I need a wheelchair`, then `D for 7 days` | Asks for missing info, keeps equipment, then shows stock |
+| S3 | Electric wheelchair from D for 7 days | Unavailable; standard and lightweight wheelchairs offered |
+| S4 | Standard wheelchair from D for 7 days, then `change to 10 days` | Return date moves to D+10 |
+| S5 | Lightweight wheelchair from D for 7 days, then `confirm` | One simulated reservation |
+
+Edge cases: negative duration, unknown equipment and `confirm` with nothing pending are rejected without any reservation being written.
+
+## Limitations
+Single-unit reservations, in-memory state (no persistence or concurrency control), regex-based date parsing (today, tomorrow, ISO dates, "until/through weekday"), and a small model that can emit bad JSON. The controller validates every model output and fails closed.
+
+## AI assistance
+Parts of this project were developed with AI assistance (see the report for details).
